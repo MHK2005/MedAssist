@@ -1,0 +1,22 @@
+# Local PostgreSQL for development. Everyone on the team runs the same
+# version this way, which avoids migration differences between laptops.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: medassist-db
+    environment:
+      POSTGRES_USER: medassist
+      POSTGRES_PASSWORD: medassist
+      POSTGRES_DB: medassist
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medassist"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

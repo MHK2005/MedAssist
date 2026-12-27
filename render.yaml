@@ -1,0 +1,51 @@
+# Render Blueprint: the backend API. The database is Neon (free PostgreSQL) and the
+# frontend is on Vercel, so only one service is defined here.
+# Values marked sync:false are asked for once in the Render dashboard and never stored in git.
+services:
+  - type: web
+    name: medassist-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Migrations run on every start; "upgrade head" is a no-op when already current.
+    # --proxy-headers makes the rate limiter see the real client IP behind Render's proxy.
+    startCommand: >-
+      alembic upgrade head &&
+      uvicorn app.main:app --host 0.0.0.0 --port $PORT
+      --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: STORAGE_BACKEND
+        value: database
+      - key: RATE_LIMIT_ENABLED
+        value: "true"
+      - key: DIAGNOSIS_ENGINE
+        value: rule
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_REFRESH_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL       # Neon connection string
+        sync: false
+      - key: DATA_ENCRYPTION_KEY # a Fernet key you generate and back up
+        sync: false
+      - key: CORS_ORIGINS       # https://your-site.vercel.app
+        sync: false
+      - key: FRONTEND_URL       # same as above
+        sync: false
+      - key: LLM_API_KEY        # optional: switches on the AI assistant
+        sync: false
+      - key: SMTP_HOST          # optional: real emails
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false

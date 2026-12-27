@@ -1,0 +1,35 @@
+# Runtime dependencies.
+# Pinned to major versions. Update deliberately, not automatically.
+
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+pydantic[email]>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+sqlalchemy>=2.0,<2.1
+alembic>=1.14,<2.0
+psycopg2-binary>=2.9,<3.0
+python-dotenv>=1.0,<2.0
+
+# Authentication. bcrypt directly rather than passlib: passlib 1.7.4 breaks
+# against bcrypt 4.x and has not had a release since 2020.
+bcrypt>=4.2,<5.0
+PyJWT>=2.10,<3.0
+
+# Encryption of CNIC numbers and identity documents at rest.
+cryptography>=43,<47
+
+# Multipart form parsing, needed by FastAPI for medical record uploads.
+python-multipart>=0.0.12
+
+# Windows ships no timezone database. zoneinfo needs this to find
+# Asia/Karachi. Harmless on Linux and macOS.
+tzdata>=2024.1
+
+# Loading the trained classifier. Must match the versions used to train it,
+# so ml/requirements.txt pins the same ranges.
+numpy>=1.26,<3.0
+scikit-learn>=1.5,<2.0
+joblib>=1.4,<2.0
+
+# Optional Gemini call for symptom extraction.
+httpx>=0.27,<1.0

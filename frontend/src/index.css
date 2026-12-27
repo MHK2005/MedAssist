@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* Design tokens: blue to violet glass, lavender secondary text, white on top.
+   Typography (Figtree + Noto Sans), 4.5:1 text contrast, visible focus,
+   150-300ms transitions and reduced-motion support follow the ui-ux-pro-max
+   healthcare recommendations. The palette follows the owner's brief:
+   blue, violet, lavender and white.
+
+   Every component colours itself through these tokens, so the look of the
+   whole app is changed here. */
+@theme {
+  --font-sans: "Figtree", "Noto Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --color-ink-900: #ffffff;
+  --color-ink-600: #d6d1ff;
+  --color-ink-300: rgba(255, 255, 255, 0.26);
+  --color-surface: #0a0f4a;
+  --color-accent-600: #b6c2ff;
+  --color-accent-100: rgba(182, 194, 255, 0.16);
+  --color-alert-600: #ffb4bf;
+  --color-on-accent: #ffffff;
+  --color-mint-500: #86efac;
+  --color-violet-500: #8b5cf6;
+  --color-blue-500: #3b82f6;
+
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2s infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(134, 239, 172, 0); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(60px, 40px) scale(1.1); }
+  66% { transform: translate(-40px, 70px) scale(0.95); }
+}
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.22); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.15); }
+}
+@keyframes ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+@layer base {
+  html { color-scheme: dark; scroll-behavior: smooth; height: 100%; }
+  body, #root { min-height: 100%; }
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(135deg, #070b3d 0%, #14186b 35%, #2a1b8f 70%, #4a26b0 100%) fixed;
+    color: var(--color-ink-900);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { letter-spacing: -0.01em; }
+  h1 { font-weight: 800; }
+  ::selection { background: rgba(139, 92, 246, 0.5); }
+  select option { background: #1b1f6b; color: #ffffff; }
+  input::placeholder, textarea::placeholder { color: #aeb4e8; }
+  :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 9px; }
+}
+
+@layer components {
+  /* Frosted glass panel. */
+  .glass {
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06));
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 18px 50px rgba(3, 4, 40, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  /* Soft cursor glow. --mx and --my are set by AmbientEffects. */
+  .glow { position: relative; overflow: hidden; }
+  .glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 60%);
+  }
+  .glow:hover::after { opacity: 1; }
+
+  .btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border-radius: 0.75rem;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.25s, background-color 0.2s, border-color 0.2s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { cursor: not-allowed; opacity: 0.5; transform: none; }
+  .btn-primary {
+    color: #ffffff;
+    background: linear-gradient(120deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+  .btn-primary:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(124, 58, 237, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  }
+  .btn-secondary {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+  .btn-secondary:not(:disabled):hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.5); }
+  .ripple {
+    position: absolute;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0);
+    animation: ripple 0.6s ease-out forwards;
+    pointer-events: none;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+    color: #ffffff;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+  }
+  .field:focus { outline: none; border-color: #ffffff; background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 3px rgba(182, 194, 255, 0.35); }
+  .field[type="file"] { padding: 0.5rem; border-style: dashed; cursor: pointer; }
+  .field::file-selector-button {
+    margin-right: 0.75rem; padding: 0.4rem 0.8rem; border: 0; border-radius: 0.5rem; cursor: pointer;
+    background: linear-gradient(120deg, #2563eb, #7c3aed); color: #ffffff; font-weight: 700;
+  }
+
+  /* A clean white card for forms and review screens (the doctor onboarding).
+     It re-points the colour tokens, so every existing utility inside it
+     (text-ink-600, text-accent-600 ...) turns dark on white automatically. */
+  .paper {
+    --color-ink-900: #0f172a;
+    --color-ink-600: #475569;
+    --color-ink-300: #cbd5e1;
+    --color-accent-600: #4338ca;
+    --color-accent-100: #eef2ff;
+    --color-alert-600: #b91c1c;
+    color-scheme: light;
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 1.5rem;
+    box-shadow: 0 24px 60px rgba(3, 4, 40, 0.5);
+  }
+  .paper .field { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+  .paper .field::placeholder { color: #94a3b8; }
+  .paper .field:focus { background: #ffffff; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22); }
+  .paper .field[aria-invalid="true"] { border-color: #dc2626; }
+  .paper .btn-secondary { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
+  .paper .btn-secondary:not(:disabled):hover { background: #e2e8f0; border-color: #94a3b8; }
+  .paper .glass { background: #f8fafc; border-color: #e2e8f0; box-shadow: none; backdrop-filter: none; }
+
+  .gradient-text {
+    background: linear-gradient(100deg, #bfdbfe 0%, #c4b5fd 55%, #f0abfc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .grad-bg { background: linear-gradient(120deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%); }
+
+  /* 3D hero illustration */
+  .scene { perspective: 1100px; }
+  .scene .tilt { transform: rotateX(6deg) rotateY(-12deg); }
+  .heartbeat { animation: beat 2.4s ease-in-out infinite; transform-origin: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

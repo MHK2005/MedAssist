@@ -1,0 +1,59 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Node
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+npm-debug.log*
+yarn-error.log*
+
+# Databases
+*.sqlite3
+*.db
+pgdata/
+
+# ML artifacts and data
+ml/data/raw/*
+ml/data/processed/*
+!ml/data/raw/.gitkeep
+!ml/data/processed/.gitkeep
+ml/models/*
+!ml/models/.gitkeep
+backend/app/diagnosis/artifacts/*
+!backend/app/diagnosis/artifacts/.gitkeep
+.ipynb_checkpoints/
+
+# Uploaded medical records, never committed
+backend/uploads/
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Large demo media and local uploads
+demo-videos/
+*.mp4
+uploads/
+**/uploads/
