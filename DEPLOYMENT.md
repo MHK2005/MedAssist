@@ -1,5 +1,16 @@
 # Deploying MedAssist
 
+## Current setup: no card needed (Vercel + Vercel + Neon)
+Render asked for a payment card, so the backend runs on Vercel too. Where this differs from
+the Render notes below, this section wins.
+- Two Vercel projects from the same repository: Root Directory `backend` (API) and `frontend` (site).
+- `backend/vercel.json` pins Singapore and runs `alembic upgrade head` on every build.
+- Set `MAX_UPLOAD_MB=4`: Vercel rejects request bodies over 4.5 MB.
+- The rate limiter counts per server instance, so it is weaker than on a single server.
+- Vercel Hobby is for non-commercial use only. A real client launch needs a paid plan.
+
+---
+
 Stack: **Vercel** (React frontend) + **Render** (FastAPI backend) + **Neon** (PostgreSQL).
 All three have a free plan. Uploaded documents are stored encrypted inside PostgreSQL
 (`STORAGE_BACKEND=database`), so no server disk is needed.

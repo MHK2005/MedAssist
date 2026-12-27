@@ -3,7 +3,7 @@ import { useId } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import { FieldWrap, type Need } from '@/components/ui/Field'
 
-const MAX_MB = 5
+const MAX_MB = 4
 
 /** A file chooser that checks type and size before anything is sent. */
 export function FilePick({

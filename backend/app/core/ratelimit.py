@@ -7,6 +7,7 @@ keeps its own count, and a shared store (Redis) would replace this module.
 
 from __future__ import annotations
 
+import os
 import time
 from collections import defaultdict, deque
 from collections.abc import Callable
@@ -22,11 +23,21 @@ def reset() -> None:
     _hits.clear()
 
 
+def client_address(request: Request) -> str:
+    """The caller's address. On Vercel the connection comes from its proxy, which
+    overwrites X-Forwarded-For with the real client, so the header can be trusted there."""
+    if os.environ.get("VERCEL"):
+        forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+        if forwarded:
+            return forwarded
+    return request.client.host if request.client else "unknown"
+
+
 def rate_limit(name: str, limit: int, window_seconds: int) -> Callable[[Request], None]:
     def check(request: Request) -> None:
         if not get_settings().RATE_LIMIT_ENABLED:
             return
-        client = request.client.host if request.client else "unknown"
+        client = client_address(request)
         key = f"{name}:{client}"
         now = time.monotonic()
         hits = _hits[key]

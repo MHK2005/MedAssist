@@ -90,7 +90,7 @@ export function MedicalRecords() {
         <h1 className="text-2xl font-semibold">Medical records</h1>
         <p className="mt-1 max-w-2xl text-sm text-ink-600">
           Upload reports and prescriptions to share with doctors you have an appointment with. No
-          other doctor can see them. PDF, PNG or JPEG, up to 5 MB.
+          other doctor can see them. PDF, PNG or JPEG, up to 4 MB.
         </p>
       </div>
 
