@@ -6,6 +6,7 @@ services:
     name: medassist-api
     runtime: python
     plan: free
+    region: singapore   # same region as the Neon database
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     # Migrations run on every start; "upgrade head" is a no-op when already current.
