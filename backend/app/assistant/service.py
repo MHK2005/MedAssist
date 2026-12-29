@@ -29,6 +29,11 @@ class Reply:
     emergency: bool = False
 
 
+def _clean(content: str | None) -> str:
+    """Drop invisible characters some models put inside page paths, which breaks the links."""
+    return (content or "").replace("\u200b", "").replace("\ufeff", "").strip()
+
+
 def respond(db: Session, history: list[dict[str, str]]) -> Reply:
     """history: alternating user/assistant messages, last one from the user."""
     history = [
@@ -50,7 +55,7 @@ def respond(db: Session, history: list[dict[str, str]]) -> Reply:
         message = llm_client.chat(messages, TOOLS)
         calls = message.get("tool_calls") or []
         if not calls:
-            text = (message.get("content") or "").strip()
+            text = _clean(message.get("content"))
             if not text:
                 raise llm_client.LlmError("Empty answer.")
             return Reply(text, doctors=list(cards.values())[:6])
@@ -68,7 +73,7 @@ def respond(db: Session, history: list[dict[str, str]]) -> Reply:
     # Out of rounds: ask for a plain answer from what was gathered.
     messages.append({"role": "user", "content": "Answer now using what you have found."})
     message = llm_client.chat(messages, None)
-    text = (message.get("content") or "").strip()
+    text = _clean(message.get("content"))
     if not text:
         raise llm_client.LlmError("Empty answer.")
     return Reply(text, doctors=list(cards.values())[:6])

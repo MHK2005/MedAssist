@@ -107,6 +107,11 @@ def test_plain_answer(client, patient, llm_on, monkeypatch):
     assert body["doctors"] == []
 
 
+def test_invisible_characters_are_removed(client, patient, llm_on, monkeypatch):
+    scripted(monkeypatch, [say("Go to /\u200bregister")])
+    assert chat(client, patient["token"], "sign up?").json()["reply"] == "Go to /register"
+
+
 def test_system_prompt_and_history_are_controlled(client, patient, llm_on, monkeypatch):
     calls = scripted(monkeypatch, [say("ok")])
     chat(client, patient["token"], "hello", history=[{"role": "assistant", "content": "Hi"}])
