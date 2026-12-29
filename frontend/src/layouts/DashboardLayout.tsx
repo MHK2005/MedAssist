@@ -49,13 +49,18 @@ export function DashboardLayout({ links }: DashboardLayoutProps) {
     <div className="flex min-h-full flex-col md:flex-row">
       <aside className="glass flex shrink-0 flex-col gap-3 rounded-none border-x-0 border-t-0 px-4 py-4 md:sticky md:top-0 md:h-screen md:w-60 md:border-b-0 md:border-r md:py-6">
         <div className="flex items-center justify-between gap-2 md:mb-4">
-          <p className="flex items-center gap-2 text-sm font-bold capitalize text-white">
-            <span className="grad-bg flex size-9 items-center justify-center rounded-xl text-white shadow-lg shadow-indigo-900/40">
+          <p className="flex items-center gap-2 text-sm font-bold capitalize text-ink-900">
+            <span className="grad-bg flex size-9 items-center justify-center rounded-xl text-white shadow-lg shadow-blue-900/15">
               <Icon name="pulse" className="size-5" />
             </span>
             {user?.role} area
           </p>
-          <NotificationBell />
+          <div className="flex items-center gap-2">
+            <NotificationBell />
+            <Button variant="secondary" onClick={handleLogout} className="md:hidden">
+              Log out
+            </Button>
+          </div>
         </div>
 
         <ul className="flex flex-1 gap-1 overflow-x-auto text-sm md:flex-col md:overflow-visible">
@@ -68,8 +73,8 @@ export function DashboardLayout({ links }: DashboardLayoutProps) {
                   cn(
                     'flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 font-medium transition-colors',
                     isActive
-                      ? 'bg-white/20 text-white shadow-[inset_3px_0_0_#c4b5fd]'
-                      : 'text-ink-600 hover:bg-white/10 hover:text-white',
+                      ? 'bg-accent-600/10 text-ink-900 shadow-[inset_3px_0_0_#1d4ed8]'
+                      : 'text-ink-600 hover:bg-accent-600/5 hover:text-ink-900',
                   )
                 }
               >
@@ -80,7 +85,7 @@ export function DashboardLayout({ links }: DashboardLayoutProps) {
           ))}
         </ul>
 
-        <Button variant="secondary" onClick={handleLogout} className="w-full md:w-auto">
+        <Button variant="secondary" onClick={handleLogout} className="hidden md:inline-flex">
           Log out
         </Button>
       </aside>

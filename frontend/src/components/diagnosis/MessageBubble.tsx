@@ -9,7 +9,7 @@ export function MessageBubble({ role, content }: { role: 'user' | 'assistant'; c
         className={cn(
           'animate-rise max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed',
           isUser
-            ? 'grad-bg rounded-br-sm font-medium text-white shadow-lg shadow-indigo-900/30'
+            ? 'grad-bg rounded-br-sm font-medium text-white shadow-lg shadow-blue-900/15'
             : 'glass rounded-bl-sm text-ink-900',
         )}
       >

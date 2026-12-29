@@ -32,7 +32,7 @@ export function Stepper({
                 className={cn(
                   'flex size-10 items-center justify-center rounded-full border-2 text-sm font-bold transition-all duration-300',
                   done && 'grad-bg border-transparent text-white',
-                  active && 'border-indigo-600 bg-white text-indigo-700 shadow-[0_0_0_5px_rgba(99,102,241,0.18)]',
+                  active && 'border-blue-600 bg-white text-blue-700 shadow-[0_0_0_5px_rgba(99,102,241,0.18)]',
                   !done && !active && 'border-slate-300 bg-white text-slate-400',
                 )}
               >
@@ -41,7 +41,7 @@ export function Stepper({
               <span
                 className={cn(
                   'text-xs font-semibold',
-                  active ? 'text-indigo-700' : done ? 'text-slate-700' : 'text-slate-400',
+                  active ? 'text-blue-700' : done ? 'text-slate-700' : 'text-slate-400',
                 )}
               >
                 {label}

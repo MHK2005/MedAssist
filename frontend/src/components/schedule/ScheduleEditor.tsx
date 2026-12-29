@@ -47,7 +47,7 @@ export function ScheduleEditor({
               <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
                 <input
                   type="checkbox"
-                  className="size-5 accent-indigo-600"
+                  className="size-5 accent-blue-600"
                   checked={available}
                   onChange={(event) =>
                     patchDay(index, {
@@ -118,12 +118,12 @@ export function ScheduleEditor({
                         windows: [...day.windows, { start: '16:00', end: '19:00', slot: 30, type: defaultType(consultation) }],
                       })
                     }
-                    className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:underline"
+                    className="flex min-h-11 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline"
                   >
                     <Icon name="plus" className="size-4" /> Add time slot
                   </button>
                   <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
-                    <input type="checkbox" className="size-5 accent-indigo-600" checked={day.breakOn}
+                    <input type="checkbox" className="size-5 accent-blue-600" checked={day.breakOn}
                       onChange={(e) => patchDay(index, { breakOn: e.target.checked })} />
                     Break
                   </label>

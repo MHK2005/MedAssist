@@ -44,7 +44,7 @@ export function ChatWindow({
 
   return (
     <div className="glass flex h-[32rem] flex-col overflow-hidden rounded-3xl">
-      <div className="flex items-center gap-3 border-b border-white/15 bg-white/5 px-5 py-3">
+      <div className="flex items-center gap-3 border-b border-ink-300 bg-accent-600/5 px-5 py-3">
         <span className="grad-bg flex size-9 items-center justify-center rounded-xl text-white">
           <Icon name="bot" className="size-5" />
         </span>
@@ -62,7 +62,7 @@ export function ChatWindow({
       </div>
 
       {!isFinished && (
-        <div className="space-y-3 border-t border-white/15 bg-white/5 p-4">
+        <div className="space-y-3 border-t border-ink-300 bg-accent-600/5 p-4">
           <SuggestionChips options={suggestions} onPick={pick} disabled={isBusy} />
 
           <form onSubmit={submit} className="flex gap-2">

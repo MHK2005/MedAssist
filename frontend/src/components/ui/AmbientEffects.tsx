@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 /**
- * Page-wide background: drifting gradient orbs, plus the pointer tracking that
+ * Page-wide background: a soft blue wash, plus the pointer tracking that
  * feeds the `.glow` spotlight on cards and the ripple on buttons.
  * Pure CSS and one passive listener; does nothing for reduced-motion users.
  */
@@ -39,19 +39,10 @@ export function AmbientEffects() {
   }, [])
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div
-        className="absolute -left-40 -top-32 size-[34rem] rounded-full opacity-45 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #3b82f6, transparent 65%)', animation: 'drift 30s ease-in-out infinite' }}
-      />
-      <div
-        className="absolute -right-40 top-1/4 size-[36rem] rounded-full opacity-40 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #8b5cf6, transparent 65%)', animation: 'drift 36s ease-in-out infinite reverse' }}
-      />
-      <div
-        className="absolute -bottom-48 left-1/4 size-[30rem] rounded-full opacity-30 blur-3xl"
-        style={{ background: 'radial-gradient(circle, #c4b5fd, transparent 65%)', animation: 'drift 34s ease-in-out infinite' }}
-      />
-    </div>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10"
+      style={{ background: 'radial-gradient(60rem 30rem at 80% -10%, #dbeafe, transparent 70%)' }}
+    />
   )
 }

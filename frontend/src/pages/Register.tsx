@@ -85,7 +85,7 @@ export function Register() {
           to="/doctor/register"
           role="tab"
           aria-selected="false"
-          className="flex min-h-11 items-center rounded-xl border border-ink-300 px-5 py-2 text-sm font-semibold text-ink-600 transition-colors hover:bg-white/10"
+          className="flex min-h-11 items-center rounded-xl border border-ink-300 px-5 py-2 text-sm font-semibold text-ink-600 transition-colors hover:bg-accent-600/5"
         >
           Doctor
         </Link>

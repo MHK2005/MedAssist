@@ -108,8 +108,8 @@ export function Combobox({
                 onMouseEnter={() => setActive(index)}
                 className={cn(
                   'cursor-pointer rounded-lg px-3 py-2.5 text-sm',
-                  index === active && 'bg-indigo-50',
-                  option.value === value && 'font-semibold text-indigo-700',
+                  index === active && 'bg-blue-50',
+                  option.value === value && 'font-semibold text-blue-700',
                 )}
               >
                 {option.label}

@@ -28,7 +28,7 @@ export function FilePick({
     <FieldWrap label={label} need={need} hint={hint ?? `PDF, PNG or JPEG, up to ${MAX_MB} MB.`} error={error} htmlFor={id}>
       <label
         htmlFor={id}
-        className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-sm transition-colors hover:border-indigo-400 hover:bg-indigo-50/50"
+        className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-sm transition-colors hover:border-blue-400 hover:bg-blue-50/50"
       >
         <Icon name={file ? 'check' : 'upload'} className={file ? 'size-5 text-emerald-600' : 'size-5 text-slate-500'} />
         <span className="min-w-0 flex-1 truncate">{file ? file.name : 'Choose a file'}</span>

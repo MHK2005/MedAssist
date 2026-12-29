@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
 
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
+import { HeroVisual } from '@/components/ui/HeroVisual'
 import { Icon, type IconName } from '@/components/ui/Icon'
-import { MedicalIllustration } from '@/components/ui/MedicalIllustration'
+import { Reveal } from '@/components/ui/Reveal'
 import { useAuth } from '@/hooks/useAuth'
 import { dashboardPathFor } from '@/utils/dashboardPath'
 
@@ -47,10 +46,10 @@ export function Home() {
   const { user } = useAuth()
 
   return (
-    <div className="space-y-20">
-      <section className="grid items-center gap-10 pt-4 lg:grid-cols-[minmax(0,1fr)_26rem]">
+    <div className="space-y-24">
+      <section className="grid items-center gap-10 pt-4 lg:grid-cols-2">
         <div className="animate-rise">
-          <p className="glass inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-accent-600">
+          <p className="inline-flex items-center gap-2 rounded-full bg-accent-100 px-3 py-1.5 text-xs font-semibold text-accent-600">
             <span className="size-2 rounded-full bg-mint-500 animate-pulse-ring" />
             Symptom assessment and online consultation
           </p>
@@ -64,17 +63,13 @@ export function Home() {
             replace a medical professional.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link to="/ai-diagnosis">
-              <Button>
-                <Icon name="chat" className="size-5" />
-                Start a symptom assessment
-              </Button>
+            <Link to="/ai-diagnosis" className="btn btn-primary">
+              <Icon name="chat" className="size-5" />
+              Start a symptom assessment
             </Link>
-            <Link to="/find-doctors">
-              <Button variant="secondary">
-                <Icon name="search" className="size-5" />
-                Find a doctor
-              </Button>
+            <Link to="/find-doctors" className="btn btn-secondary">
+              <Icon name="search" className="size-5" />
+              Find a doctor
             </Link>
           </div>
           {user && (
@@ -86,49 +81,50 @@ export function Home() {
             </p>
           )}
         </div>
-
-        <div className="space-y-4">
-          <MedicalIllustration />
-
-          <Card className="border-alert-600/30">
-            <h2 className="flex items-center gap-2 font-semibold text-alert-600">
-              <Icon name="alert" className="size-5" />
-              In an emergency
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-ink-600">
-              Severe chest pain, trouble breathing, weakness on one side of the body, sudden
-              confusion or heavy bleeding need emergency care now. Do not use an online assessment.
-              Call 1122 or go to the nearest emergency department.
-            </p>
-          </Card>
-        </div>
+        <HeroVisual />
       </section>
 
+      <div className="glass rounded-2xl border-l-4 border-l-alert-600 p-5">
+        <h2 className="flex items-center gap-2 font-semibold text-alert-600">
+          <Icon name="alert" className="size-5" />
+          In an emergency
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-ink-600">
+          Severe chest pain, trouble breathing, weakness on one side of the body, sudden confusion
+          or heavy bleeding need emergency care now. Do not use an online assessment. Call 1122 or
+          go to the nearest emergency department.
+        </p>
+      </div>
+
       <section>
-        <h2 className="text-2xl font-bold">How it works</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <h2 className="text-center text-3xl font-bold">How it works</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {steps.map((step, index) => (
-            <Card key={step.title} className="transition-transform duration-300 hover:-translate-y-1.5">
-              <span className="grad-bg flex size-12 items-center justify-center rounded-xl text-on-accent">
-                <Icon name={step.icon} />
-              </span>
-              <p className="mt-4 text-xs font-bold uppercase tracking-wider text-accent-600">Step {index + 1}</p>
-              <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-600">{step.body}</p>
-            </Card>
+            <Reveal key={step.title} delay={index * 0.15}>
+              <div className="glass h-full rounded-2xl p-6 transition-transform duration-200 hover:-translate-y-1.5">
+                <span className="grad-bg flex size-12 items-center justify-center rounded-xl text-on-accent">
+                  <Icon name={step.icon} />
+                </span>
+                <p className="mt-4 text-xs font-bold uppercase tracking-wider text-accent-600">Step {index + 1}</p>
+                <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-600">{step.body}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold">Why you can trust it</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {trust.map((item) => (
-            <Card key={item.title} className="transition-transform duration-300 hover:-translate-y-1.5">
-              <Icon name={item.icon} className="size-8 text-accent-600" />
-              <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-600">{item.body}</p>
-            </Card>
+        <h2 className="text-center text-3xl font-bold">Why you can trust it</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {trust.map((item, index) => (
+            <Reveal key={item.title} delay={index * 0.15}>
+              <div className="h-full rounded-2xl bg-accent-100 p-6">
+                <Icon name={item.icon} className="size-8 text-accent-600" />
+                <h3 className="mt-3 text-lg font-semibold">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-600">{item.body}</p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>

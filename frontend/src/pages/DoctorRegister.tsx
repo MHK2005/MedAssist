@@ -303,9 +303,9 @@ export function DoctorRegister() {
 
   return (
     <div className="mx-auto max-w-3xl pb-12">
-      <header className="mb-6 text-center text-white">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold">
-          <Icon name="verified" className="size-4 text-emerald-300" /> PMDC Credential Verification
+      <header className="mb-6 text-center text-ink-900">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-300 bg-accent-600/5 px-3 py-1 text-xs font-semibold">
+          <Icon name="verified" className="size-4 text-emerald-700" /> PMDC Credential Verification
         </span>
         <h1 className="mt-4 text-3xl font-extrabold md:text-4xl">Join MedAssist as a Doctor</h1>
         <p className="mx-auto mt-2 max-w-xl text-sm text-ink-600 md:text-base">
@@ -392,7 +392,7 @@ export function DoctorRegister() {
 
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
                 <p className="flex items-center gap-2 font-semibold">
-                  <Icon name="lock" className="size-5 text-indigo-700" /> Identity and registration evidence
+                  <Icon name="lock" className="size-5 text-blue-700" /> Identity and registration evidence
                 </p>
                 <p className="mt-1 text-xs text-ink-600">
                   Stored encrypted. Only you and MedAssist administrators can ever open these. An
@@ -424,7 +424,7 @@ export function DoctorRegister() {
                   {([['online', 'Online consultation', 'video'], ['in_clinic', 'In-clinic consultation', 'building'], ['both', 'Both', 'steth']] as const).map(([value, label, icon]) => (
                     <label key={value}
                       className={cn('flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-4 py-3 text-sm font-semibold transition-colors',
-                        form.consultation_type === value ? 'border-indigo-600 bg-indigo-50 text-indigo-800' : 'border-slate-200 hover:border-slate-300')}>
+                        form.consultation_type === value ? 'border-blue-600 bg-blue-50 text-blue-800' : 'border-slate-200 hover:border-slate-300')}>
                       <input type="radio" name="consultation_type" className="sr-only" checked={form.consultation_type === value}
                         onChange={() => {
                           set('consultation_type', value)
@@ -501,7 +501,7 @@ export function DoctorRegister() {
                 ] as const).map(([key, text]) => (
                   <div key={key}>
                     <label className="flex min-h-11 cursor-pointer items-start gap-3 py-2 text-sm">
-                      <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-indigo-600" checked={form[key]}
+                      <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-blue-600" checked={form[key]}
                         onChange={(e) => set(key, e.target.checked)} />
                       <span>{text}</span>
                     </label>
@@ -510,7 +510,7 @@ export function DoctorRegister() {
                 ))}
               </fieldset>
 
-              <p className="rounded-xl bg-indigo-50 p-4 text-sm text-indigo-900">
+              <p className="rounded-xl bg-blue-50 p-4 text-sm text-blue-900">
                 Submitting does <strong>not</strong> make you visible to patients. An administrator
                 checks your PMDC registration and documents first, and you are notified of the result.
               </p>
@@ -520,8 +520,8 @@ export function DoctorRegister() {
 
         <FormError message={submitError} />
         {progress && (
-          <p role="status" className="mt-4 flex items-center gap-2 text-sm font-medium text-indigo-800">
-            <span className="size-4 animate-spin rounded-full border-2 border-indigo-600 border-t-transparent" /> {progress}
+          <p role="status" className="mt-4 flex items-center gap-2 text-sm font-medium text-blue-800">
+            <span className="size-4 animate-spin rounded-full border-2 border-blue-600 border-t-transparent" /> {progress}
           </p>
         )}
 
@@ -543,7 +543,7 @@ export function DoctorRegister() {
         </div>
       </section>
 
-      <p className="mt-6 text-center text-sm text-white/90">
+      <p className="mt-6 text-center text-sm text-ink-900">
         Already applied?{' '}
         <Link to="/doctor/login" className="font-semibold underline">Doctor log in</Link>
       </p>
@@ -574,7 +574,7 @@ function Review({
       <header className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-2.5 rounded-t-2xl">
         <h3 className="text-sm font-bold">{title}</h3>
         <button type="button" onClick={onEdit}
-          className="flex min-h-9 items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:underline">
+          className="flex min-h-9 items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline">
           <Icon name="edit" className="size-4" /> Edit
         </button>
       </header>

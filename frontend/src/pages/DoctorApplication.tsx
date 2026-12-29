@@ -108,7 +108,7 @@ export function DoctorApplication() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       {arrival?.justSubmitted && (
-        <div role="status" className="rounded-2xl border border-emerald-300/60 bg-emerald-400/15 p-5 text-white">
+        <div role="status" className="rounded-2xl border border-emerald-300/60 bg-emerald-400/15 p-5 text-ink-900">
           <p className="flex items-center gap-2 text-lg font-bold">
             <Icon name="check" className="size-6" /> Application submitted
           </p>
@@ -148,7 +148,7 @@ export function DoctorApplication() {
             return (
               <li key={t.key} className="text-center">
                 <span className={cn('mx-auto flex size-9 items-center justify-center rounded-full border-2 text-sm font-bold',
-                  done ? 'grad-bg border-transparent text-white' : 'border-white/30 text-ink-600')}>
+                  done ? 'grad-bg border-transparent text-white' : 'border-ink-300 text-ink-600')}>
                   {done ? <Icon name="check" className="size-5" /> : TRACK.indexOf(t) + 1}
                 </span>
                 <span className="mt-1 block text-xs font-semibold">{t.label}</span>
@@ -197,7 +197,7 @@ export function DoctorApplication() {
           <p className="mt-1 text-sm text-ink-600">
             Stored encrypted. Only you and MedAssist administrators can open them.
           </p>
-          <ul className="mt-4 divide-y divide-white/10">
+          <ul className="mt-4 divide-y divide-ink-300">
             {data.required_documents.concat(['experience_certificate']).map((kind) => {
               const have = data.documents.find((d) => d.kind === kind)
               const optional = kind === 'experience_certificate'
@@ -239,7 +239,7 @@ export function DoctorApplication() {
           <ol className="mt-3 space-y-3">
             {data.history.map((h, i) => (
               <li key={i} className="flex gap-3 text-sm">
-                <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-violet-300" aria-hidden="true" />
+                <span className="mt-1.5 size-2.5 shrink-0 rounded-full bg-blue-300" aria-hidden="true" />
                 <div>
                   <p className="font-medium">
                     {h.action.replace(/_/g, ' ')}

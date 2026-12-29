@@ -90,7 +90,7 @@ export function AiDiagnosis() {
 
       {session.messages.length === 0 && !session.isBusy && (
         <Card className="max-w-xl">
-          <span className="grad-bg flex size-14 items-center justify-center rounded-2xl text-white shadow-lg shadow-indigo-900/40">
+          <span className="grad-bg flex size-14 items-center justify-center rounded-2xl text-white shadow-lg shadow-blue-900/15">
             <Icon name="steth" className="size-7" />
           </span>
           <p className="mt-4 text-sm text-ink-600">

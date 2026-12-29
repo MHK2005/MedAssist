@@ -30,16 +30,16 @@ export function NotificationBell() {
     <div ref={root} className="relative">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}
         aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
-        className="relative flex size-11 items-center justify-center rounded-xl border border-white/25 bg-white/10 hover:bg-white/20">
+        className="relative flex size-11 items-center justify-center rounded-xl border border-ink-300 bg-accent-600/5 hover:bg-accent-600/10">
         <Icon name="bell" className="size-5" />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-rose-500 px-1 text-[11px] font-bold text-white">
+          <span className="absolute -right-1 -top-1 flex min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[11px] font-bold text-white">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
       </button>
       {open && (
-        <div className="absolute left-0 z-30 mt-2 w-80 max-w-[85vw] rounded-2xl border border-white/20 bg-[#141a5c] p-2 shadow-2xl md:left-auto md:right-0">
+        <div className="fixed inset-x-4 top-16 z-30 md:absolute md:inset-x-auto md:left-0 md:top-auto md:mt-2 md:w-80 rounded-2xl border border-ink-300 bg-[#ffffff] p-2 shadow-2xl">
           <div className="flex items-center justify-between px-3 py-2">
             <p className="text-sm font-bold">Notifications</p>
             {unread > 0 && (
@@ -56,9 +56,9 @@ export function NotificationBell() {
                     setOpen(false)
                     if (n.link) navigate(n.link)
                   }}
-                  className="block w-full rounded-xl px-3 py-2.5 text-left hover:bg-white/10">
+                  className="block w-full rounded-xl px-3 py-2.5 text-left hover:bg-accent-600/5">
                   <p className="flex items-center gap-2 text-sm font-semibold">
-                    {!n.read && <span className="size-2 shrink-0 rounded-full bg-sky-300" aria-label="unread" />}
+                    {!n.read && <span className="size-2 shrink-0 rounded-full bg-blue-600" aria-label="unread" />}
                     {n.title}
                   </p>
                   <p className="mt-0.5 line-clamp-3 text-xs text-ink-600">{n.body}</p>

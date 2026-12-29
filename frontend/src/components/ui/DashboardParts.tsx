@@ -20,11 +20,11 @@ export function WelcomeBanner({
     <section className="glass relative animate-rise overflow-hidden rounded-3xl p-6 md:p-8">
       <Icon
         name="pulse"
-        className="pointer-events-none absolute -right-6 -top-6 size-56 text-white/[0.07]"
+        className="pointer-events-none absolute -right-6 -top-6 size-56 text-ink-900/[0.07]"
         strokeWidth={1}
       />
       <div className="relative flex flex-wrap items-center gap-5">
-        <span className="grad-bg flex size-16 shrink-0 items-center justify-center rounded-2xl text-2xl font-extrabold text-white shadow-lg shadow-indigo-950/50">
+        <span className="grad-bg flex size-16 shrink-0 items-center justify-center rounded-2xl text-2xl font-extrabold text-white shadow-lg shadow-blue-900/15">
           {initial}
         </span>
         <div className="min-w-0 flex-1">
@@ -41,7 +41,7 @@ export function WelcomeBanner({
 /** Small labelled value, used inside the banner. */
 export function Stat({ label, value }: { label: string; value: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3">
+    <div className="rounded-2xl border border-ink-300 bg-accent-600/5 px-4 py-3">
       <p className="text-xs font-medium text-ink-600">{label}</p>
       <p className="mt-1 truncate text-base font-semibold">{value}</p>
     </div>
@@ -62,7 +62,7 @@ export function ActionTile({
 }) {
   return (
     <div className="glass glow animate-rise flex flex-col rounded-3xl p-6 transition-transform duration-300 hover:-translate-y-1">
-      <span className="grad-bg flex size-12 items-center justify-center rounded-2xl text-white shadow-lg shadow-indigo-950/40">
+      <span className="grad-bg flex size-12 items-center justify-center rounded-2xl text-white shadow-lg shadow-blue-900/15">
         <Icon name={icon} className="size-6" />
       </span>
       <h2 className="mt-4 text-lg font-semibold">{title}</h2>

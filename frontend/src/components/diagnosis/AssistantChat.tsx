@@ -48,7 +48,7 @@ function Doctors({ list }: { list: DoctorCard[] }) {
     <div className="mt-2 grid gap-2 sm:grid-cols-2">
       {list.map((d) => (
         <Link key={d.id} to={`/doctors/${d.id}`}
-          className="glass rounded-2xl p-3 text-sm transition-colors hover:bg-white/20">
+          className="glass rounded-2xl p-3 text-sm transition-colors hover:bg-accent-600/10">
           <p className="font-semibold">{d.full_name}</p>
           <p className="text-xs text-accent-600">{d.specialty_label}{d.city ? ` · ${d.city}` : ''}</p>
           <p className="mt-1 flex items-center justify-between gap-2 text-xs">
@@ -121,7 +121,7 @@ export function AssistantChat() {
               m.emergency && 'border-2 border-red-400 bg-red-500/20',
             )}>
               {m.emergency && (
-                <p className="mb-1 flex items-center gap-1.5 font-bold text-red-200">
+                <p className="mb-1 flex items-center gap-1.5 font-bold text-alert-600">
                   <Icon name="alert" className="size-4" /> Seek urgent care
                 </p>
               )}
@@ -138,7 +138,7 @@ export function AssistantChat() {
         <div className="flex flex-wrap gap-2 px-4 pb-2">
           {STARTERS.map((s) => (
             <button key={s} type="button" onClick={() => void send(s)}
-              className="min-h-10 rounded-full border border-white/30 px-4 text-xs font-medium hover:bg-white/10">
+              className="min-h-10 rounded-full border border-ink-300 px-4 text-xs font-medium hover:bg-accent-600/5">
               {s}
             </button>
           ))}
@@ -147,7 +147,7 @@ export function AssistantChat() {
 
       {error && <p role="alert" className="px-5 pb-1 text-sm text-alert-600">{error}</p>}
 
-      <form onSubmit={submit} className="flex gap-2 border-t border-white/15 p-3">
+      <form onSubmit={submit} className="flex gap-2 border-t border-ink-300 p-3">
         <input
           className="field flex-1" value={draft} maxLength={2000} disabled={busy}
           placeholder="Describe your symptoms or ask about a doctor…"

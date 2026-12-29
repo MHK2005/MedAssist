@@ -107,13 +107,13 @@ export function DoctorProfile() {
         <div className="flex flex-wrap items-center gap-5">
           <div className="relative">
             {photo ? (
-              <img src={photo} alt={`${me.full_name}`} className="size-24 rounded-3xl object-cover ring-2 ring-white/40" />
+              <img src={photo} alt={`${me.full_name}`} className="size-24 rounded-3xl object-cover ring-2 ring-ink-300" />
             ) : (
               <span className="grad-bg flex size-24 items-center justify-center rounded-3xl text-3xl font-extrabold text-white">
                 {me.full_name.replace(/^dr\.?\s+/i, '').charAt(0).toUpperCase()}
               </span>
             )}
-            <label className="absolute -bottom-2 -right-2 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-indigo-700 shadow-lg hover:bg-indigo-50"
+            <label className="absolute -bottom-2 -right-2 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white text-blue-700 shadow-lg hover:bg-blue-50"
               title="Update photograph">
               <Icon name="edit" className="size-5" />
               <span className="sr-only">Update photograph</span>
@@ -161,7 +161,7 @@ export function DoctorProfile() {
       <div className="grid gap-5 md:grid-cols-2">
         <Card>
           <h2 className="flex items-center gap-2 text-lg font-semibold"><Icon name="steth" className="size-5" /> Professional information</h2>
-          <dl className="mt-3 divide-y divide-white/10">
+          <dl className="mt-3 divide-y divide-ink-300">
             <Row label="Qualifications" value={qualifications} />
             <Row label="Institution" value={me.university} />
             <Row label="Graduation year" value={me.graduation_year} />
@@ -170,12 +170,12 @@ export function DoctorProfile() {
             <Row label="Certifications" value={me.additional_certifications} />
             <Row label="Previous hospitals" value={me.previous_affiliations} />
           </dl>
-          {me.bio && <p className="mt-3 rounded-xl bg-white/10 p-3 text-sm">{me.bio}</p>}
+          {me.bio && <p className="mt-3 rounded-xl bg-accent-600/5 p-3 text-sm">{me.bio}</p>}
         </Card>
 
         <Card>
           <h2 className="flex items-center gap-2 text-lg font-semibold"><Icon name="building" className="size-5" /> Practice information</h2>
-          <dl className="mt-3 divide-y divide-white/10">
+          <dl className="mt-3 divide-y divide-ink-300">
             <Row label="Clinic / hospital" value={me.hospital_name} />
             <Row label="City" value={me.city} />
             <Row label="Address" value={me.clinic_address} />
@@ -193,7 +193,7 @@ export function DoctorProfile() {
         </div>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {byDay.map((d) => (
-            <li key={d.name} className="flex justify-between gap-3 rounded-xl bg-white/10 px-4 py-2.5 text-sm">
+            <li key={d.name} className="flex justify-between gap-3 rounded-xl bg-accent-600/5 px-4 py-2.5 text-sm">
               <span className="font-semibold">{d.name}</span>
               <span className={d.slots.length ? '' : 'text-ink-600'}>
                 {d.slots.length
@@ -301,7 +301,7 @@ function CredentialsForm({ me, busy, onSave, onCancel }: {
         </div>
         {live && (
           <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm">
-            <input type="checkbox" className="mt-0.5 size-5 accent-violet-500" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
+            <input type="checkbox" className="mt-0.5 size-5 accent-blue-500" checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)} />
             I understand my profile will be hidden until it is rechecked.
           </label>
         )}

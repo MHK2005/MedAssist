@@ -129,7 +129,7 @@ export function DoctorDetail() {
           )}
           <ul className="mt-3 space-y-3">
             {reviews.data?.items.map((r, i) => (
-              <li key={i} className="rounded-xl bg-white/10 p-3 text-sm">
+              <li key={i} className="rounded-xl bg-accent-600/5 p-3 text-sm">
                 <p className="flex items-center gap-2 font-semibold">
                   <Stars value={r.rating} count={1} /> {r.patient}
                 </p>

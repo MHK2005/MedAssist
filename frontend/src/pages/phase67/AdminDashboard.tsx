@@ -102,7 +102,7 @@ export function AdminDashboard() {
               onClick={() => setFilter(value)}
               className={cn(
                 'min-h-10 rounded-full border px-4 text-sm font-semibold transition-colors',
-                filter === value ? 'grad-bg border-transparent text-white' : 'border-white/30 text-ink-600 hover:bg-white/10',
+                filter === value ? 'grad-bg border-transparent text-white' : 'border-ink-300 text-ink-600 hover:bg-accent-600/5',
               )}
             >
               {text}
@@ -123,7 +123,7 @@ export function AdminDashboard() {
                 <th className="py-2 font-medium" />
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-ink-300">
               {doctors.data?.map((d) => (
                 <tr key={d.id}>
                   <td className="py-3 pr-4">
@@ -143,7 +143,7 @@ export function AdminDashboard() {
                   </td>
                   <td className="py-3 pr-4">
                     <div className="inline-block rounded-full bg-white"><StatusBadge status={d.status} /></div>
-                    {d.reverify_reason && <span className="mt-1 block text-xs text-amber-200">Reverification</span>}
+                    {d.reverify_reason && <span className="mt-1 block text-xs text-amber-700">Reverification</span>}
                   </td>
                   <td className="py-3 pr-4 text-xs">
                     {d.documents_complete ? (

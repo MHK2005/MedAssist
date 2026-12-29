@@ -193,7 +193,7 @@ export function ApplicationReview({ id, onClose }: { id: number; onClose: () => 
             is computed from your entries: anything incomplete is inconclusive and cannot lead to approval.
           </p>
           <a href={d.pmdc_website} target="_blank" rel="noopener noreferrer"
-            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-indigo-300 bg-indigo-50 px-4 text-sm font-semibold text-indigo-800 hover:bg-indigo-100">
+            className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-blue-300 bg-blue-50 px-4 text-sm font-semibold text-blue-800 hover:bg-blue-100">
             <Icon name="search" className="size-4" /> Open the official PMDC website (look up {d.license_number})
           </a>
 
@@ -366,9 +366,9 @@ function CheckForm({ d, onSaved }: { d: AdminDoctorDetail; onSaved: () => void }
         </label>
       </div>
       <div className="space-y-1 text-sm">
-        <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-indigo-600" checked={f.qualifications_confirmed} onChange={tick('qualifications_confirmed')} /> The qualifications match the PMDC record</label>
-        {!gp && <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-indigo-600" checked={f.specialty_confirmed} onChange={tick('specialty_confirmed')} /> The specialist qualification supports the claimed specialty</label>}
-        <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-indigo-600" checked={f.identity_reviewed} onChange={tick('identity_reviewed')} /> I reviewed the CNIC and photograph against the applicant</label>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-blue-600" checked={f.qualifications_confirmed} onChange={tick('qualifications_confirmed')} /> The qualifications match the PMDC record</label>
+        {!gp && <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-blue-600" checked={f.specialty_confirmed} onChange={tick('specialty_confirmed')} /> The specialist qualification supports the claimed specialty</label>}
+        <label className="flex min-h-11 cursor-pointer items-center gap-3"><input type="checkbox" className="size-5 accent-blue-600" checked={f.identity_reviewed} onChange={tick('identity_reviewed')} /> I reviewed the CNIC and photograph against the applicant</label>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-semibold">Evidence reference

@@ -15,9 +15,9 @@ interface DoctorCardProps {
 
 export function DoctorCard({ doctor, sessionId }: DoctorCardProps) {
   return (
-    <Card className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-3 transition-transform duration-200 hover:-translate-y-1">
       <div className="flex items-center gap-3">
-        <span className="grad-bg flex size-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg shadow-indigo-900/40">
+        <span className="grad-bg flex size-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg shadow-blue-900/15">
           <Icon name="steth" className="size-6" />
         </span>
         <div>

@@ -45,9 +45,9 @@ export function DoctorLogin() {
 
   return (
     <div className="mx-auto max-w-md pb-12">
-      <header className="mb-6 text-center text-white">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-semibold">
-          <Icon name="verified" className="size-4 text-emerald-300" /> PMDC-verified doctors
+      <header className="mb-6 text-center text-ink-900">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-ink-300 bg-accent-600/5 px-3 py-1 text-xs font-semibold">
+          <Icon name="verified" className="size-4 text-emerald-700" /> PMDC-verified doctors
         </span>
         <h1 className="mt-4 text-3xl font-extrabold">Doctor log in</h1>
         <p className="mt-2 text-sm text-ink-600">Welcome back. Pick up where you left off.</p>
@@ -62,11 +62,11 @@ export function DoctorLogin() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
           <label className="flex min-h-11 cursor-pointer items-center gap-2">
-            <input type="checkbox" className="size-5 accent-indigo-600" checked={remember}
+            <input type="checkbox" className="size-5 accent-blue-600" checked={remember}
               onChange={(e) => setRemember(e.target.checked)} />
             Remember me
           </label>
-          <Link to="/forgot-password" className="font-semibold text-indigo-700 underline">Forgot password?</Link>
+          <Link to="/forgot-password" className="font-semibold text-blue-700 underline">Forgot password?</Link>
         </div>
         <p className="-mt-3 text-xs text-ink-600">
           Without “Remember me” you are signed out when you close the tab. Use it only on your own device.
@@ -77,7 +77,7 @@ export function DoctorLogin() {
         </Button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-white/90">
+      <p className="mt-6 text-center text-sm text-ink-900">
         New to MedAssist?{' '}
         <Link to="/doctor/register" className="font-semibold underline">Register as a Doctor</Link>
       </p>

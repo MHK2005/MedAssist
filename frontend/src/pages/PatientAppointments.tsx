@@ -20,7 +20,7 @@ function ReviewBox({ appointmentId, onDone }: { appointmentId: number; onDone: (
     onError: (e) => setError(e instanceof ApiError ? e.message : 'Could not send your rating.'),
   })
   return (
-    <div className="w-full space-y-2 rounded-xl bg-white/10 p-3">
+    <div className="w-full space-y-2 rounded-xl bg-accent-600/5 p-3">
       <p className="text-sm font-semibold">Rate this doctor</p>
       <StarPicker value={rating} onChange={setRating} />
       <textarea className="field min-h-20" maxLength={600} placeholder="Optional comment" value={comment}

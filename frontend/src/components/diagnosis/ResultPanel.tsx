@@ -34,7 +34,7 @@ function SuggestedDoctors({ specialty, sessionId }: { specialty: string; session
             <li key={d.id}>
               <Link
                 to={`/doctors/${d.id}?session=${sessionId}`}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/10 px-4 py-3 text-sm hover:bg-white/20"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-accent-600/5 px-4 py-3 text-sm hover:bg-accent-600/10"
               >
                 <span>
                   <strong>{d.full_name}</strong>
@@ -91,7 +91,7 @@ export function ResultPanel({
             <p className="text-xs font-semibold uppercase tracking-wider text-ink-600">Symptoms considered</p>
             <ul className="mt-2 flex flex-wrap gap-2">
               {assessment.collected_evidence_labels.map((label) => (
-                <li key={label} className="rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-medium">
+                <li key={label} className="rounded-full border border-ink-300 bg-accent-600/5 px-3 py-1 text-xs font-medium">
                   {label}
                 </li>
               ))}
@@ -101,7 +101,7 @@ export function ResultPanel({
 
         <ol className="mt-5 space-y-3">
           {assessment.conditions.map((condition, index) => (
-            <li key={condition.condition_code} className="rounded-2xl border border-white/20 bg-white/8 p-4">
+            <li key={condition.condition_code} className="rounded-2xl border border-ink-300 bg-accent-600/5 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="font-semibold">
                   Possible condition {index + 1}: {condition.condition_name}
@@ -114,7 +114,7 @@ export function ResultPanel({
                 </span>
               </div>
               <div
-                className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"
+                className="mt-3 h-2 overflow-hidden rounded-full bg-accent-600/10"
                 role="progressbar"
                 aria-valuenow={Math.round(condition.score * 100)}
                 aria-valuemin={0}
@@ -124,7 +124,7 @@ export function ResultPanel({
               </div>
               <p className="mt-3 text-sm text-ink-600">{condition.rationale}</p>
               {urgencyLabel[condition.urgency_level] && (
-                <p className="mt-2 inline-block rounded-full bg-white/12 px-3 py-1 text-xs font-medium">
+                <p className="mt-2 inline-block rounded-full bg-accent-600/10 px-3 py-1 text-xs font-medium">
                   {urgencyLabel[condition.urgency_level]}
                 </p>
               )}

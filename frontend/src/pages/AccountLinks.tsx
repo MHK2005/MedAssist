@@ -10,7 +10,7 @@ import { forgotPassword, resetPassword, verifyEmail } from '@/services/auth'
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-md pb-12">
-      <h1 className="mb-6 text-center text-3xl font-extrabold text-white">{title}</h1>
+      <h1 className="mb-6 text-center text-3xl font-extrabold text-ink-900">{title}</h1>
       <div className="paper space-y-5 p-6 md:p-8">{children}</div>
     </div>
   )
@@ -47,7 +47,7 @@ export function ForgotPassword() {
               <a href={done.link} className="break-all font-semibold underline">Reset my password</a>
             </p>
           )}
-          <Link to="/doctor/login" className="font-semibold text-indigo-700 underline">Back to log in</Link>
+          <Link to="/doctor/login" className="font-semibold text-blue-700 underline">Back to log in</Link>
         </div>
       ) : (
         <form onSubmit={submit} className="space-y-5">
@@ -93,7 +93,7 @@ export function ResetPassword() {
     <Shell title="Choose a new password">
       {done ? (
         <p role="status" className="text-sm">
-          Your password was changed. <Link to="/doctor/login" className="font-semibold text-indigo-700 underline">Log in</Link>
+          Your password was changed. <Link to="/doctor/login" className="font-semibold text-blue-700 underline">Log in</Link>
         </p>
       ) : !token ? (
         <p className="text-sm text-alert-600">This link is missing its token. Request a new one.</p>
@@ -132,7 +132,7 @@ export function VerifyEmail() {
       {state === 'working' && <p role="status" className="text-sm">Checking your link…</p>}
       {state === 'ok' && (
         <p role="status" className="text-sm">
-          Your email address is verified. <Link to="/doctor/login" className="font-semibold text-indigo-700 underline">Continue</Link>
+          Your email address is verified. <Link to="/doctor/login" className="font-semibold text-blue-700 underline">Continue</Link>
         </p>
       )}
       {state === 'failed' && <p role="alert" className="text-sm text-alert-600">{message}</p>}

@@ -1,26 +1,20 @@
 @import "tailwindcss";
 
-/* Design tokens: blue to violet glass, lavender secondary text, white on top.
-   Typography (Figtree + Noto Sans), 4.5:1 text contrast, visible focus,
-   150-300ms transitions and reduced-motion support follow the ui-ux-pro-max
-   healthcare recommendations. The palette follows the owner's brief:
-   blue, violet, lavender and white.
-
-   Every component colours itself through these tokens, so the look of the
-   whole app is changed here. */
+/* Design tokens: white and blue clinical theme. Every component colours itself
+   through these tokens, so the look of the whole app is changed here. */
 @theme {
   --font-sans: "Figtree", "Noto Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
 
-  --color-ink-900: #ffffff;
-  --color-ink-600: #d6d1ff;
-  --color-ink-300: rgba(255, 255, 255, 0.26);
-  --color-surface: #0a0f4a;
-  --color-accent-600: #b6c2ff;
-  --color-accent-100: rgba(182, 194, 255, 0.16);
-  --color-alert-600: #ffb4bf;
+  --color-ink-900: #0f172a;
+  --color-ink-600: #475569;
+  --color-ink-300: #dbe4f3;
+  --color-surface: #f7f9fc;
+  --color-accent-600: #1d4ed8;
+  --color-accent-100: #e8effd;
+  --color-alert-600: #b91c1c;
   --color-on-accent: #ffffff;
-  --color-mint-500: #86efac;
-  --color-violet-500: #8b5cf6;
+  --color-mint-500: #16a34a;
+  --color-violet-500: #2563eb;
   --color-blue-500: #3b82f6;
 
   --animate-rise: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -37,52 +31,38 @@
   50% { transform: translateY(-10px); }
 }
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.55); }
-  100% { box-shadow: 0 0 0 12px rgba(134, 239, 172, 0); }
-}
-@keyframes drift {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(60px, 40px) scale(1.1); }
-  66% { transform: translate(-40px, 70px) scale(0.95); }
-}
-@keyframes beat {
-  0%, 100% { transform: scale(1); }
-  15% { transform: scale(1.22); }
-  30% { transform: scale(1); }
-  45% { transform: scale(1.15); }
+  0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45); }
+  100% { box-shadow: 0 0 0 12px rgba(22, 163, 74, 0); }
 }
 @keyframes ripple {
   to { transform: scale(1); opacity: 0; }
 }
 
 @layer base {
-  html { color-scheme: dark; scroll-behavior: smooth; height: 100%; }
+  html { color-scheme: light; scroll-behavior: smooth; height: 100%; }
   body, #root { min-height: 100%; }
   body {
     font-family: var(--font-sans);
-    background: linear-gradient(135deg, #070b3d 0%, #14186b 35%, #2a1b8f 70%, #4a26b0 100%) fixed;
+    background: var(--color-surface);
     color: var(--color-ink-900);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
   h1, h2, h3 { letter-spacing: -0.01em; }
   h1 { font-weight: 800; }
-  ::selection { background: rgba(139, 92, 246, 0.5); }
-  select option { background: #1b1f6b; color: #ffffff; }
-  input::placeholder, textarea::placeholder { color: #aeb4e8; }
-  :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+  ::selection { background: #bfdbfe; }
+  input::placeholder, textarea::placeholder { color: #94a3b8; }
+  :focus-visible { outline: 2px solid var(--color-accent-600); outline-offset: 2px; }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.25); border-radius: 9px; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9px; }
 }
 
 @layer components {
-  /* Frosted glass panel. */
+  /* Card panel. */
   .glass {
-    background: linear-gradient(150deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.06));
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    backdrop-filter: blur(18px) saturate(140%);
-    box-shadow: 0 18px 50px rgba(3, 4, 40, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    background: #ffffff;
+    border: 1px solid var(--color-ink-300);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -12px rgba(30, 64, 175, 0.16);
   }
 
   /* Soft cursor glow. --mx and --my are set by AmbientEffects. */
@@ -94,7 +74,7 @@
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s;
-    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.14), transparent 60%);
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 99, 235, 0.07), transparent 60%);
   }
   .glow:hover::after { opacity: 1; }
 
@@ -115,21 +95,10 @@
   }
   .btn:active { transform: scale(0.98); }
   .btn:disabled { cursor: not-allowed; opacity: 0.5; transform: none; }
-  .btn-primary {
-    color: #ffffff;
-    background: linear-gradient(120deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
-    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  }
-  .btn-primary:not(:disabled):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(124, 58, 237, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  }
-  .btn-secondary {
-    color: #ffffff;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-  }
-  .btn-secondary:not(:disabled):hover { background: rgba(255, 255, 255, 0.2); border-color: rgba(255, 255, 255, 0.5); }
+  .btn-primary { color: #ffffff; background: #1d4ed8; box-shadow: 0 8px 18px -6px rgba(29, 78, 216, 0.5); }
+  .btn-primary:not(:disabled):hover { transform: translateY(-2px); background: #1e40af; }
+  .btn-secondary { color: #0f172a; background: #ffffff; border: 1px solid #cbd5e1; }
+  .btn-secondary:not(:disabled):hover { background: #eff6ff; border-color: #93c5fd; }
   .ripple {
     position: absolute;
     border-radius: 9999px;
@@ -143,56 +112,27 @@
     width: 100%;
     min-height: 46px;
     border-radius: 0.75rem;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
     padding: 0.6rem 0.9rem;
     font-size: 0.9rem;
-    color: #ffffff;
-    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+    color: #0f172a;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .field:focus { outline: none; border-color: #ffffff; background: rgba(255, 255, 255, 0.16); box-shadow: 0 0 0 3px rgba(182, 194, 255, 0.35); }
+  .field:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2); }
+  .field[aria-invalid="true"] { border-color: #dc2626; }
   .field[type="file"] { padding: 0.5rem; border-style: dashed; cursor: pointer; }
   .field::file-selector-button {
     margin-right: 0.75rem; padding: 0.4rem 0.8rem; border: 0; border-radius: 0.5rem; cursor: pointer;
-    background: linear-gradient(120deg, #2563eb, #7c3aed); color: #ffffff; font-weight: 700;
+    background: #1d4ed8; color: #ffffff; font-weight: 700;
   }
 
-  /* A clean white card for forms and review screens (the doctor onboarding).
-     It re-points the colour tokens, so every existing utility inside it
-     (text-ink-600, text-accent-600 ...) turns dark on white automatically. */
-  .paper {
-    --color-ink-900: #0f172a;
-    --color-ink-600: #475569;
-    --color-ink-300: #cbd5e1;
-    --color-accent-600: #4338ca;
-    --color-accent-100: #eef2ff;
-    --color-alert-600: #b91c1c;
-    color-scheme: light;
-    background: #ffffff;
-    color: #0f172a;
-    border-radius: 1.5rem;
-    box-shadow: 0 24px 60px rgba(3, 4, 40, 0.5);
-  }
-  .paper .field { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
-  .paper .field::placeholder { color: #94a3b8; }
-  .paper .field:focus { background: #ffffff; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.22); }
-  .paper .field[aria-invalid="true"] { border-color: #dc2626; }
-  .paper .btn-secondary { background: #f1f5f9; border-color: #cbd5e1; color: #0f172a; }
-  .paper .btn-secondary:not(:disabled):hover { background: #e2e8f0; border-color: #94a3b8; }
-  .paper .glass { background: #f8fafc; border-color: #e2e8f0; box-shadow: none; backdrop-filter: none; }
+  /* A larger white sheet for forms and review screens. */
+  .paper { background: #ffffff; border: 1px solid var(--color-ink-300); border-radius: 1.5rem; box-shadow: 0 24px 60px -30px rgba(30, 64, 175, 0.3); }
+  .paper .glass { background: #f8fafc; box-shadow: none; }
 
-  .gradient-text {
-    background: linear-gradient(100deg, #bfdbfe 0%, #c4b5fd 55%, #f0abfc 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .grad-bg { background: linear-gradient(120deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%); }
-
-  /* 3D hero illustration */
-  .scene { perspective: 1100px; }
-  .scene .tilt { transform: rotateX(6deg) rotateY(-12deg); }
-  .heartbeat { animation: beat 2.4s ease-in-out infinite; transform-origin: center; }
+  .gradient-text { color: var(--color-accent-600); }
+  .grad-bg { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
 }
 
 @media (prefers-reduced-motion: reduce) {

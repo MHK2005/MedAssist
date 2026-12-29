@@ -27,7 +27,7 @@ export function StarPicker({ value, onChange }: { value: number; onChange: (valu
           aria-checked={value === n}
           aria-label={`${n} star${n > 1 ? 's' : ''}`}
           onClick={() => onChange(n)}
-          className="flex size-11 items-center justify-center rounded-lg hover:bg-white/10"
+          className="flex size-11 items-center justify-center rounded-lg hover:bg-accent-600/5"
         >
           <Icon name="star" className={cn('size-7', n <= value ? 'fill-amber-400 text-amber-400' : 'text-ink-300')} />
         </button>
