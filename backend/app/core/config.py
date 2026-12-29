@@ -8,7 +8,7 @@ what we want. See .env.example at the repository root for the full list.
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -64,7 +64,9 @@ class Settings(BaseSettings):
     # Conversational assistant. Any OpenAI-compatible chat API works: Groq,
     # OpenAI, Google Gemini, OpenRouter, or a local Ollama. The default is Groq.
     # Without LLM_API_KEY the assistant is off and the guided assessment is used.
-    LLM_API_KEY: str = ""
+    # "Medassist" is the name the key was saved under on the live server, where
+    # a secret cannot be renamed. Matching ignores case.
+    LLM_API_KEY: str = Field("", validation_alias=AliasChoices("LLM_API_KEY", "MEDASSIST"))
     LLM_BASE_URL: str = "https://api.groq.com/openai/v1"
     LLM_MODEL: str = "openai/gpt-oss-120b"
     # Tried when the main model is rate limited or failing. Empty to disable.
