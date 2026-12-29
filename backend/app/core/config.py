@@ -61,12 +61,14 @@ class Settings(BaseSettings):
     GEMINI_MODEL: str = "gemini-2.5-flash"
     LLM_TIMEOUT_SECONDS: float = 8.0
 
-    # Conversational assistant. Any OpenAI-compatible chat API works: OpenAI,
-    # Google Gemini (free tier), Groq, OpenRouter, or a local Ollama.
+    # Conversational assistant. Any OpenAI-compatible chat API works: Groq,
+    # OpenAI, Google Gemini, OpenRouter, or a local Ollama. The default is Groq.
     # Without LLM_API_KEY the assistant is off and the guided assessment is used.
     LLM_API_KEY: str = ""
-    LLM_BASE_URL: str = "https://generativelanguage.googleapis.com/v1beta/openai"
-    LLM_MODEL: str = "gemini-2.5-flash"
+    LLM_BASE_URL: str = "https://api.groq.com/openai/v1"
+    LLM_MODEL: str = "openai/gpt-oss-120b"
+    # Tried when the main model is rate limited or failing. Empty to disable.
+    LLM_FALLBACK_MODEL: str = "openai/gpt-oss-20b"
     ASSISTANT_TIMEOUT_SECONDS: float = 30.0
 
     # Doctor availability is entered in local clinic time. Stored as UTC.

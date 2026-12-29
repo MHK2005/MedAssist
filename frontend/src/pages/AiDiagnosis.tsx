@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 
@@ -10,6 +9,7 @@ import { AssistantChat } from '@/components/diagnosis/AssistantChat'
 import { ChatWindow } from '@/components/diagnosis/ChatWindow'
 import { RedFlagAlert } from '@/components/diagnosis/RedFlagAlert'
 import { ResultPanel } from '@/components/diagnosis/ResultPanel'
+import { TypingDots } from '@/components/diagnosis/TypingDots'
 import { useAuth } from '@/hooks/useAuth'
 import { useDiagnosisSession } from '@/hooks/useDiagnosisSession'
 import { fetchAssistantStatus } from '@/services/assistant'
@@ -18,8 +18,29 @@ import { Role } from '@/types'
 export function AiDiagnosis() {
   const { user } = useAuth()
   const session = useDiagnosisSession()
-  const assistant = useQuery({ queryKey: ['assistant-status'], queryFn: fetchAssistantStatus, enabled: !!user })
-  const [guided, setGuided] = useState(false)
+  const assistant = useQuery({ queryKey: ['assistant-status'], queryFn: fetchAssistantStatus })
+
+  if (assistant.isPending) return <TypingDots />
+
+  // With the AI assistant switched on it is the only thing here, for visitors too.
+  // The questionnaire below is the fallback for a server without an AI key.
+  if (assistant.data?.enabled) {
+    return (
+      <div className="mx-auto max-w-4xl space-y-4">
+        <div>
+          <h1 className="text-2xl font-semibold">MedAssist AI assistant</h1>
+          <p className="mt-1 max-w-2xl text-sm text-ink-600">
+            Tell it your symptoms or illness, ask for a doctor, or ask how the website works.
+            General information only, not a diagnosis.
+          </p>
+        </div>
+        <AssistantChat />
+        <p className="text-xs text-ink-600">
+          For chest pain, trouble breathing, stroke signs or heavy bleeding, go to an emergency department. Do not rely on this chat.
+        </p>
+      </div>
+    )
+  }
 
   if (!user) {
     return (
@@ -51,32 +72,8 @@ export function AiDiagnosis() {
     )
   }
 
-  if (assistant.data?.enabled && !guided) {
-    return (
-      <div className="mx-auto max-w-4xl space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-2xl font-semibold">MedAssist AI assistant</h1>
-            <p className="mt-1 max-w-2xl text-sm text-ink-600">
-              Talk about your symptoms, ask about doctors and their free times, or ask how the website works.
-              General information only, not a diagnosis.
-            </p>
-          </div>
-          <Button variant="secondary" onClick={() => setGuided(true)}>Use the guided questionnaire</Button>
-        </div>
-        <AssistantChat />
-        <p className="text-xs text-ink-600">
-          For chest pain, trouble breathing, stroke signs or heavy bleeding, go to an emergency department. Do not rely on this chat.
-        </p>
-      </div>
-    )
-  }
-
   return (
     <div className="space-y-5">
-      {assistant.data?.enabled && (
-        <Button variant="secondary" onClick={() => setGuided(false)}>Back to the AI assistant</Button>
-      )}
       <div>
         <h1 className="text-2xl font-semibold">AI symptom assessment</h1>
         <p className="mt-1 max-w-2xl text-sm text-ink-600">

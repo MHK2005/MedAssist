@@ -30,7 +30,7 @@ All three have a free plan. Uploaded documents are stored encrypted inside Postg
    - `DATA_ENCRYPTION_KEY` = run `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
      **Save this key somewhere safe. Without it, stored CNICs and documents cannot be read.**
    - `CORS_ORIGINS` and `FRONTEND_URL` = your Vercel address (you get it in step 4; edit these afterwards)
-   - `LLM_API_KEY` (optional, switches on the AI assistant)
+   - `LLM_API_KEY` (optional, a Groq key from console.groq.com; switches on the AI assistant)
 4. **Vercel.** Import the same repository, set *Root Directory* to `frontend`, and add
    `VITE_API_BASE_URL = https://<your-render-service>.onrender.com/api/v1`. Deploy.
 5. Go back to Render and set `CORS_ORIGINS` and `FRONTEND_URL` to the Vercel address

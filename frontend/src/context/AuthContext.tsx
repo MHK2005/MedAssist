@@ -28,6 +28,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     tokenStorage.clear()
+    // The next person on this computer must not see the last one's chat.
+    sessionStorage.removeItem('medassist.assistant.chat')
     setUser(null)
   }, [])
 

@@ -17,7 +17,7 @@ from app.assistant.tools import TOOLS, run_tool
 logger = logging.getLogger(__name__)
 
 MAX_TOOL_ROUNDS = 4
-MAX_HISTORY = 20
+MAX_HISTORY = 10
 MAX_CHARS = 2000
 
 

@@ -2,6 +2,7 @@ import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 
+import { ChatWidget } from '@/components/diagnosis/ChatWidget'
 import { Button } from '@/components/ui/Button'
 import { Icon } from '@/components/ui/Icon'
 import { useAuth } from '@/hooks/useAuth'
@@ -107,6 +108,8 @@ export function PublicLayout() {
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-10">
         <Outlet />
       </main>
+
+      <ChatWidget />
 
       <footer className="border-t border-ink-300 px-6 py-5 text-center text-xs text-ink-600">
         University final year project. Not a medical service.

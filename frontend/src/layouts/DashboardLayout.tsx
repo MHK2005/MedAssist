@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 
+import { ChatWidget } from '@/components/diagnosis/ChatWidget'
 import { Button } from '@/components/ui/Button'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { NotificationBell } from '@/components/ui/NotificationBell'
@@ -89,6 +90,8 @@ export function DashboardLayout({ links }: DashboardLayoutProps) {
           Log out
         </Button>
       </aside>
+
+      <ChatWidget />
 
       <main className="min-w-0 flex-1 px-4 py-8 md:px-8 md:py-10">
         <Outlet />

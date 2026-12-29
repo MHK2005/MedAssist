@@ -10,9 +10,9 @@ import { Icon, type IconName } from '@/components/ui/Icon'
 const MESSAGES = [
   { from: 'bot', text: 'What is bothering you most today?' },
   { from: 'user', text: 'I have a headache and feel tired.' },
-  { from: 'bot', text: 'How long have you had the headache?' },
+  { from: 'bot', text: 'Shall I recommend a doctor for your headache?' },
 ]
-const OPTIONS = ['Since today', 'A few days', 'Over a week']
+const OPTIONS = ['Yes, recommend', 'Tell me more']
 const ECG = 'M0 40 H90 l12 -8 l10 8 H140 l8 8 l12 -44 l12 60 l10 -24 H230 l14 -12 l14 12 H400'
 
 export function HeroVisual() {
@@ -30,7 +30,7 @@ export function HeroVisual() {
             <span className="grad-bg flex size-9 items-center justify-center rounded-xl text-white">
               <Icon name="bot" className="size-5" />
             </span>
-            Symptom assessment
+            AI assistant
           </span>
           <span className="rounded-full border border-ink-300 px-3 py-1 text-xs font-semibold text-ink-600">Example</span>
         </div>

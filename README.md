@@ -201,11 +201,11 @@ draft in the browser session), httpOnly-cookie sessions.
 
 ## AI assistant (conversational)
 
-Set `LLM_API_KEY` in `backend/.env` (see `.env.example`) and `/ai-diagnosis` becomes a free-form chat in
-English, Urdu or Roman Urdu. The model can call three tools backed by the database: `find_doctors`,
+Set `LLM_API_KEY` (a Groq key by default, see `.env.example`) and `/ai-diagnosis` becomes a free-form chat in
+English, Urdu or Roman Urdu, also reachable from a chat button on every page. The model can call three tools backed by the database: `find_doctors`,
 `doctor_availability` (real free slots) and `doctor_details`, so every doctor, fee and time it states
 comes from MedAssist, never from the model's memory. Emergency phrases (chest pain, breathlessness, stroke
 signs, heavy bleeding, self-harm) are caught by plain code before the model is called. The model is a
 general pre-trained LLM, not trained on this project; it gives general information, not a diagnosis.
-Endpoints: `GET /assistant/status`, `POST /assistant/chat` (patients only, 30 requests/minute).
+Endpoints: `GET /assistant/status`, `POST /assistant/chat` (open to visitors, 12 requests/minute per address).
 Without a key the original guided questionnaire is used.

@@ -1,4 +1,4 @@
-"""Conversational assistant. Patient-only; the doctor facts it states come from the database."""
+"""Conversational assistant and website guide. Open to visitors; the doctor facts it states come from the database."""
 
 from __future__ import annotations
 
@@ -12,8 +12,6 @@ from app.assistant import llm_client
 from app.assistant.service import respond
 from app.core.ratelimit import rate_limit
 from app.db.session import get_db
-from app.dependencies import require_patient
-from app.models.user import User
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 
@@ -55,10 +53,10 @@ def assistant_status() -> StatusOut:
     return StatusOut(enabled=llm_client.configured())
 
 
-@router.post("/chat", response_model=ChatOut, dependencies=[Depends(rate_limit("assistant", 30, 60))])
-def chat(payload: ChatIn, db: Session = Depends(get_db), _: User = Depends(require_patient)) -> ChatOut:
+@router.post("/chat", response_model=ChatOut, dependencies=[Depends(rate_limit("assistant", 12, 60))])
+def chat(payload: ChatIn, db: Session = Depends(get_db)) -> ChatOut:
     if payload.messages[-1].role != "user":
-        raise HTTPException(status_code=422, detail="The last message must be from the patient.")
+        raise HTTPException(status_code=422, detail="The last message must be from the user.")
     if not llm_client.configured():
         raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
                             detail="The assistant is not switched on.")

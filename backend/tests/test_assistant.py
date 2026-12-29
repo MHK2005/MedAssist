@@ -55,9 +55,26 @@ def test_status_reflects_configuration(client, monkeypatch):
     get_settings.cache_clear()
 
 
-def test_requires_a_patient(client, doctor, llm_on):
-    assert client.post("/api/v1/assistant/chat", json={"messages": [{"role": "user", "content": "hi"}]}).status_code == 401
-    assert chat(client, doctor["token"], "hi").status_code == 403
+def test_visitors_and_doctors_can_ask(client, doctor, llm_on, monkeypatch):
+    scripted(monkeypatch, [say("Register at /register.")])
+    anonymous = client.post("/api/v1/assistant/chat",
+                            json={"messages": [{"role": "user", "content": "how do I register?"}]})
+    assert anonymous.status_code == 200
+    assert chat(client, doctor["token"], "hi").status_code == 200
+
+
+def test_fallback_model_is_used_when_the_first_fails(llm_on, monkeypatch):
+    tried = []
+
+    def fake(model, messages, tools):
+        tried.append(model)
+        if len(tried) == 1:
+            raise llm_client.LlmError("rate limited")
+        return {"role": "assistant", "content": "ok"}
+
+    monkeypatch.setattr(llm_client, "_ask", fake)
+    assert llm_client.chat([{"role": "user", "content": "hi"}])["content"] == "ok"
+    assert tried == [get_settings().LLM_MODEL, get_settings().LLM_FALLBACK_MODEL]
 
 
 def test_off_without_a_key(client, patient, monkeypatch):

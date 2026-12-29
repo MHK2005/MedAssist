@@ -9,17 +9,17 @@ import { dashboardPathFor } from '@/utils/dashboardPath'
 const steps: Array<{ title: string; body: string; icon: IconName }> = [
   {
     title: 'Describe how you feel',
-    body: 'Answer one question at a time. The assessment asks what is most useful to know next, rather than handing you a long form.',
+    body: 'Tell the AI assistant your symptoms or illness in your own words, in English, Urdu or Roman Urdu.',
     icon: 'chat',
   },
   {
     title: 'See what it could be',
-    body: 'Get a short list of possible conditions, the symptoms behind each one, and what to do next. Warning signs stop the assessment and send you to urgent care.',
+    body: 'It explains what it may mean and what to do next. Warning signs send you straight to urgent care.',
     icon: 'pulse',
   },
   {
     title: 'Talk to a doctor',
-    body: 'Book a verified doctor in the right specialty, in person or by video. Your assessment goes with you, so the doctor starts with what you already said.',
+    body: 'Ask it to recommend a doctor, then book a verified doctor in the right specialty, in person or by video.',
     icon: 'video',
   },
 ]
@@ -37,7 +37,7 @@ const trust: Array<{ title: string; body: string; icon: IconName }> = [
   },
   {
     title: 'Warning signs come first',
-    body: 'If an answer points to an emergency, the assessment stops and tells you to get urgent care.',
+    body: 'If what you write points to an emergency, the assistant tells you to get urgent care.',
     icon: 'alert',
   },
 ]
@@ -65,7 +65,7 @@ export function Home() {
           <div className="mt-7 flex flex-wrap gap-3">
             <Link to="/ai-diagnosis" className="btn btn-primary">
               <Icon name="chat" className="size-5" />
-              Start a symptom assessment
+              Talk to the AI assistant
             </Link>
             <Link to="/find-doctors" className="btn btn-secondary">
               <Icon name="search" className="size-5" />

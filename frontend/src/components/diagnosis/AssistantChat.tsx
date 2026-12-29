@@ -19,14 +19,27 @@ const STORAGE_KEY = 'medassist.assistant.chat'
 const GREETING: Item = {
   role: 'assistant',
   content:
-    'Assalam o alaikum! I am the MedAssist assistant. Tell me what you are feeling, in English or Urdu, and I will help you understand it. I can also find verified doctors and tell you when they are free. I am an AI, not a doctor.',
+    'Assalam o alaikum! I am the MedAssist AI assistant. Ask me anything about this website, or tell me your symptoms or illness, in English, Urdu or Roman Urdu. I can recommend a doctor too. I am an AI, not a doctor.',
 }
 const STARTERS = [
-  'I have a sore throat and mild fever',
-  'Which doctors are free tomorrow?',
-  'Find a cardiologist in Karachi',
+  'Mujhe bukhar aur gale me dard hai',
   'How do I book an appointment?',
+  'Find a cardiologist in Karachi',
+  'Doctor kaise register kare?',
 ]
+/** Website pages the assistant may mention; they become links. */
+const PAGES = /(\/(?:find-doctors|ai-diagnosis|doctor\/register|doctor\/login|forgot-password|register|login|about)\b)/g
+
+function linkPages(text: string): ReactNode[] {
+  // split() with one group puts the matched paths at the odd positions
+  return text.split(PAGES).map((piece, i) =>
+    i % 2 ? (
+      <Link key={i} to={piece} className="font-semibold underline">{piece}</Link>
+    ) : (
+      piece
+    ),
+  )
+}
 
 /** **bold** and line breaks only. Nothing from the model is ever injected as HTML. */
 function Rich({ text }: { text: string }): ReactNode {
@@ -34,9 +47,9 @@ function Rich({ text }: { text: string }): ReactNode {
     <span key={i} className="block min-h-[1em]">
       {line.split(/(\*\*[^*]+\*\*)/g).map((part, j) =>
         part.startsWith('**') && part.endsWith('**') ? (
-          <strong key={j}>{part.slice(2, -2)}</strong>
+          <strong key={j}>{linkPages(part.slice(2, -2))}</strong>
         ) : (
-          part.replace(/^\s*[*-]\s+/, '• ')
+          <span key={j}>{linkPages(part.replace(/^\s*[*-]\s+/, '• '))}</span>
         ),
       )}
     </span>
@@ -65,7 +78,7 @@ function Doctors({ list }: { list: DoctorCard[] }) {
   )
 }
 
-export function AssistantChat() {
+export function AssistantChat({ compact = false }: { compact?: boolean }) {
   const [items, setItems] = useState<Item[]>(() => {
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY)
@@ -111,7 +124,7 @@ export function AssistantChat() {
   }
 
   return (
-    <div className="glass flex h-[min(70vh,40rem)] flex-col rounded-3xl">
+    <div className={cn('glass flex flex-col rounded-3xl', compact ? 'h-full shadow-2xl' : 'h-[min(70vh,40rem)]')}>
       <div className="flex-1 space-y-3 overflow-y-auto p-4 md:p-5" aria-live="polite">
         {items.map((m, i) => (
           <div key={i} className={cn('flex flex-col', m.role === 'user' ? 'items-end' : 'items-start')}>
@@ -147,19 +160,23 @@ export function AssistantChat() {
 
       {error && <p role="alert" className="px-5 pb-1 text-sm text-alert-600">{error}</p>}
 
-      <form onSubmit={submit} className="flex gap-2 border-t border-ink-300 p-3">
+      <form onSubmit={submit} className="flex flex-wrap gap-2 border-t border-ink-300 p-3">
         <input
-          className="field flex-1" value={draft} maxLength={2000} disabled={busy}
-          placeholder="Describe your symptoms or ask about a doctor…"
+          className="field min-w-0 flex-1" value={draft} maxLength={2000} disabled={busy}
+          placeholder={compact ? 'Type your question…' : 'Describe your symptoms or ask about the website…'}
           aria-label="Message" onChange={(e) => setDraft(e.target.value)}
         />
-        <Button type="submit" disabled={busy || !draft.trim()}>
-          <Icon name="next" className="size-5" /> Send
+        <Button type="submit" disabled={busy || !draft.trim()} aria-label="Send">
+          <Icon name="next" className="size-5" /> {!compact && 'Send'}
         </Button>
         <Button type="button" variant="secondary" disabled={busy}
           onClick={() => { sessionStorage.removeItem(STORAGE_KEY); setItems([GREETING]); setError(null) }}>
-          New chat
+          <Icon name="refresh" className="size-4" /> {!compact && 'New chat'}
+          {compact && <span className="sr-only">New chat</span>}
         </Button>
+        <p className="w-full text-[11px] leading-snug text-ink-600">
+          An outside AI service reads these messages. Do not type your name, CNIC or phone number.
+        </p>
       </form>
     </div>
   )
